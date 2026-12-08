@@ -1,2 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ace One · Workflow demo</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="demo.css"></head>
-<body><header><a class="mast" href="index.html">Jassy Samson</a><a href="index.html#work">Back to portfolio</a></header><main><section class="opening"><img src="assets/ace-one-logo.png" alt="" width="60"><div><p class="kicker">Capstone / Interactive demo</p><h1>Ace One MIS</h1></div></section><p>Try scheduling an interview, recording attendance, or preparing payslips. All records are fictional. Changes last until you refresh.</p><nav id="roles" aria-label="Department"></nav><section class="desk"><aside><h2 id="department"></h2><nav id="modules" aria-label="Department modules"></nav></aside><article id="workspace"></article></section><noscript>Enable JavaScript to use the interactive demo.</noscript></main><script src="demo.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Ace One MIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="aceone/assets/css/aceone.css">
+  <link rel="icon" type="image/png" href="aceone/assets/images/favicon-32.png">
+</head>
+<body>
+
+
+<div class="login-bg fade-in">
+
+  <!-- LEFT — Brand Panel -->
+  <div class="login-side" style="
+    background: linear-gradient(135deg, #0E1426 0%, #1E3A8A 60%, #18306E 100%);
+    position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:48px 56px; color:white;
+  ">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.08;" aria-hidden="true">
+      <defs><pattern id="grid" width="40" height="40" patternunits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#grid)"></rect>
+    </svg>
+    <div style="position:absolute;width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle,rgba(245,189,31,0.4) 0%,transparent 70%);
+      top:-80px;right:-80px;filter:blur(20px);" aria-hidden="true"></div>
+
+    <div style="position:relative;z-index:1;">
+      <div class="row gap-3">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,0.95);border-radius:12px;
+          display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.2);padding:5px;">
+          <img src="aceone/assets/images/logo.png" alt="Ace One" style="width:100%;height:100%;object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-0.02em;">Ace One Man Power</div>
+          <div style="font-size:11px;color:#FFE17A;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;">Management Information System</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;z-index:1;">
+      <div style="font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.03em;line-height:1.05;margin-bottom:16px;">
+        One platform.<br><span style="color:#FFD24A;">Every deployment.</span>
+      </div>
+      <div style="font-size:15px;color:rgba(255,255,255,0.8);line-height:1.6;max-width:480px;">
+        From recruitment to payslip — manage employees, clients, and operations across all your client sites and beyond.
+      </div>
+      <div class="row gap-5" style="margin-top:36px;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;">0</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);">Deployed staff</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.12);align-self:stretch;"></div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;">0</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);">Active clients</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;z-index:1;font-size:11px;color:rgba(255,255,255,0.4);">
+      © 2026 Ace One Man Power Agency · All actions are logged and monitored.
+    </div>
+  </div>
+
+  <!-- RIGHT — Staff Login Form -->
+  <div style="display:flex;align-items:center;justify-content:center;padding:40px 32px;overflow-y:auto;background:var(--bg-app);">
+    <div style="width:100%;max-width:420px;">
+
+      <div style="margin-bottom:22px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(30,58,138,0.08);
+          border:1px solid rgba(30,58,138,0.2);border-radius:20px;padding:5px 14px;margin-bottom:14px;">
+          <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span style="font-size:11px;color:#1E3A8A;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Admin Portal</span>
+        </div>
+        <h1 style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px;">Staff quick login</h1>
+        <div class="text-muted text-sm">Choose a department to explore the original Ace One screens with sample records.</div>
+      </div>
+
+      
+      <div style="display:grid;gap:12px"><a class="btn btn-primary" style="display:block;text-align:center;padding:13px" href="aceone/hr-dashboard.html">Human Resources quick login</a><a class="btn btn-primary" style="display:block;text-align:center;padding:13px" href="aceone/ops-dashboard.html">Operations quick login</a><a class="btn btn-primary" style="display:block;text-align:center;padding:13px" href="aceone/finance-dashboard.html">Finance quick login</a></div><div style="margin-top:16px;text-align:center;">
+        <a href="index.html" style="font-size:12px;color:var(--text-tertiary);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">
+          <svg width="13" height="13" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Back to portfolio
+        </a>
+      </div>
+      <div style="margin-top:10px;text-align:center;font-size:11px;color:var(--text-tertiary);">
+        <span style="display:inline-flex;align-items:center;gap:5px;justify-content:center;">
+          <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Portfolio demo · Fictional records
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="aceone/assets/js/aceone.js"></script>
+</body>
+</html>

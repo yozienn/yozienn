@@ -1,23 +1,5 @@
+(()=>{
 'use strict';
-const areas = {
-  HR: ['Recruitment pipeline','Employees','Deployments','Leave requests','Employee files','Contracts','Announcements'],
-  Operations: ['Attendance','Manpower requests','Schedules','Client sites','Partner requests','Site incidents','Staff evaluations'],
-  Finance: ['Payroll','Payslips','Adjustments','Government contributions']
-};
-const records = {
-  Employees:[['Employee','Position'],['Alex Demo','Warehouse associate'],['Mina Sample','Site assistant']],
-  Deployments:[['Employee','Assigned site'],['Alex Demo','North warehouse'],['Mina Sample','East depot']],
-  'Leave requests':[['Employee','Request','Status'],['Mina Sample','One day of leave','Pending review']],
-  'Employee files':[['Employee','File','Status'],['Alex Demo','Onboarding checklist','Complete']],
-  Contracts:[['Employee','Contract','Status'],['Mina Sample','Site assignment','Active']],
-  Announcements:[['Audience','Announcement'],['All staff','Review the next shift schedule.']],
-  'Manpower requests':[['Site','Position','Openings'],['North warehouse','Warehouse associate',2]],
-  Schedules:[['Employee','Shift'],['Alex Demo','08:00–17:00'],['Mina Sample','09:00–18:00']],
-  'Client sites':[['Site','Assignment'],['North warehouse','Warehouse operations'],['East depot','Site support']],
-  'Partner requests':[['Organization','Status'],['Sample Logistics','For review']],
-  'Site incidents':[['Site','Report','Status'],['East depot','Loading bay light failure','Under review']],
-  'Staff evaluations':[['Employee','Review','Status'],['Alex Demo','Attendance and teamwork','Scheduled']]
-};
 const employees=['Alex Demo','Mina Sample'];
 const rate=[750,700], days=[4,4], contribution=[150,140], adjustment=[0,0], attendance=[false,false];
 const applicants=['Sam Example','Lee Sample'];
@@ -26,33 +8,35 @@ const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
 const today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 dates[1]=today+'T10:00';
-let slips=[], role='HR', moduleName=areas.HR[0], message='';
-const byId=id=>document.getElementById(id);
-function buttons(id, names, current, click){
-  byId(id).replaceChildren(...names.map(name=>{
-    const b=document.createElement('button'); b.textContent=name; b.setAttribute('aria-pressed',String(name===current)); b.onclick=()=>click(name); return b;
-  }));
+let slips=[], moduleName=document.getElementById('workspace').dataset.module, message='';
+try {
+ const saved=JSON.parse(sessionStorage.getItem('aceone-practice') || '{}');
+ for(const [key,target] of Object.entries({dates,attendance,adjustment})){
+   if(Array.isArray(saved[key]) && saved[key].length===2) target.splice(0,2,...saved[key]);
+ }
+ if(Array.isArray(saved.slips)) slips=saved.slips;
+} catch {}
+function save(){
+ try {sessionStorage.setItem('aceone-practice',JSON.stringify({dates,attendance,adjustment,slips}));} catch {}
 }
+const byId=id=>document.getElementById(id);
 function table(headers,rows){
   const holder=document.createElement('div'); holder.className='scroll';
-  const t=document.createElement('table'); holder.append(t);
+  const t=document.createElement('table'); t.className='table'; holder.append(t);
   [headers,...rows].forEach((row,i)=>{const tr=t.insertRow(); row.forEach(v=>{const cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell);});});
   byId('workspace').append(holder);
 }
 function add(tag,text){const n=document.createElement(tag);n.textContent=text;byId('workspace').append(n);return n;}
 function form(fields,button,submit){
-  const f=document.createElement('form');
-  for(const [name,control] of fields){const label=document.createElement('label');label.textContent=name;label.append(control);f.append(label);}
-  const b=document.createElement('button');b.textContent=button;f.append(b);
-  f.onsubmit=e=>{e.preventDefault();submit();render();};byId('workspace').append(f);
+  const f=document.createElement('form'); f.style.cssText='display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0';
+  for(const [name,control] of fields){const label=document.createElement('label');label.textContent=name;control.className='input';label.append(control);f.append(label);}
+  const b=document.createElement('button');b.className='btn btn-primary';b.textContent=button;f.append(b);
+  f.onsubmit=e=>{e.preventDefault();submit();save();render();};byId('workspace').append(f);
 }
 function pick(names){const select=document.createElement('select');names.forEach((v,i)=>select.add(new Option(v,i)));return select;}
 function input(type){const n=document.createElement('input');n.type=type;n.required=true;return n;}
 const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(n);
 function render(){
-  buttons('roles',Object.keys(areas),role,name=>{role=name;moduleName=areas[name][0];message='';render();});
-  byId('department').textContent=role;
-  buttons('modules',areas[role],moduleName,name=>{moduleName=name;message='';render();});
   byId('workspace').replaceChildren();add('h2',moduleName);
   if(message){const n=add('p',message);n.className='notice';n.setAttribute('role','status');}
   const person=pick(employees);
@@ -82,6 +66,8 @@ function render(){
     form([],'Generate payslips',()=>{slips=employees.map((e,i)=>{const gross=(days[i]+Number(attendance[i]))*rate[i];return [e,money(gross),money(adjustment[i]),money(contribution[i]),money(gross+adjustment[i]-contribution[i])];});moduleName='Payslips';message='Two payslips generated.';});
   }else if(moduleName==='Payslips'){
     if(slips.length)table(['Employee','Basic pay','Adjustment','Contribution','Net pay'],slips);else add('p','Open Payroll and select Generate payslips to see the current results.');
-  }else{const [headers,...rows]=records[moduleName];table(headers,rows);}
+  }
 }
 render();
+
+})();

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contracts — Ace One MIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/aceone.css">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png">
+</head>
+<body data-base-url="">
+
+<!-- Poll activity bar — thin green line flashes when data updates -->
+<div id="pollBar" style="position:fixed;top:0;left:0;right:0;height:2px;
+     background:linear-gradient(90deg,#059669,#34D399);z-index:9999;
+     transform-origin:left;transform:scaleX(0);opacity:0;transition:none;pointer-events:none;"></div>
+
+<div class="app-shell" id="appShell">
+
+  
+<aside class="sidebar" id="sidebar">
+
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <div style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;padding:3px;">
+      <img src="assets/images/logo.png" alt="Ace One" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <div style="min-width:0;">
+      <div style="font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ace One MIS</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.06em;text-transform:uppercase;">
+        HR Admin      </div>
+    </div>
+  </div>
+
+  <!-- Navigation by role -->
+  <nav style="flex:1;padding:8px 0;overflow-y:auto;">
+
+          <div class="sidebar-section">Overview</div>
+      <a href="hr-dashboard.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Dashboard</span></a>
+      <div class="sidebar-section">People</div>
+      <a href="hr-employees.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Employees</span></a>      <a href="hr-applicants.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg><span>Recruitment</span><span id="badge-applicants" class="poll-badge"></span></a>      <a href="hr-deployment.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 14"></polyline></svg><span>Deployment</span></a>      <a href="hr-leave.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Leave Requests</span><span id="badge-leaves" class="poll-badge"></span></a>
+      <div class="sidebar-section">Records</div>
+      <a href="hr-documents.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg><span>201 Files</span></a>      <a href="hr-contracts.html" class="sidebar-item active"><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span>Contracts</span></a>      <a href="hr-announcements.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span>Announcements</span></a>
+      <div class="sidebar-section">Admin</div>
+      <a href="hr-reports.html" class="sidebar-item "><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Reports</span></a>      <a class="sidebar-item " aria-disabled="true" title="Available in the full application"><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span></a>      <a class="sidebar-item " aria-disabled="true" title="Available in the full application"><svg class="ico" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle></svg><span>My Account</span></a>
+    
+      </nav>
+
+  <!-- Sidebar Footer / User -->
+  <div class="sidebar-footer">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="avatar avatar-sm" style="background:var(--brand-navy-500);flex-shrink:0;">
+        DH      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          Demo HR        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);">
+          hr@example.test        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <a title="Available in the full application" style="color:rgba(255,255,255,0.4);flex-shrink:0;display:flex;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'" aria-disabled="true">
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </a>
+        <a onclick="return confirm('Sign out of Ace One MIS?\nYou will need to log in again to continue.');" href="../demo.html" title="Sign out" style="color:rgba(255,255,255,0.4);flex-shrink:0;display:flex;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+  <div class="main-area">
+
+    
+<header class="topbar">
+
+  <!-- Sidebar collapse toggle -->
+  <button onclick="toggleSidebar()" class="btn btn-ghost btn-sm" style="padding:0 8px;" title="Toggle sidebar">
+    <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);">
+                        <a href="hr-dashboard.html" style="color:var(--text-tertiary);text-decoration:none;font-weight:500;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-tertiary)'">
+          Hr        </a>
+                        <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+                    <span style="color:var(--text-primary);font-weight:600;">
+          Contracts        </span>
+            </nav>
+
+  <div class="spacer"></div>
+
+  <!-- Search -->
+  <div id="globalSearchWrap" style="position:relative;width:260px;">
+    <div class="search-input" style="width:100%;">
+      <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-tertiary);flex-shrink:0;">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" placeholder="Search employees, payslips, pages…" id="globalSearch" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults">
+    </div>
+    <div id="globalSearchResults" role="listbox" hidden style="position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:320px;max-height:380px;overflow-y:auto;z-index:120;
+                background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);"></div>
+  </div>
+
+  <!-- Theme toggle -->
+  <button onclick="toggleTheme()" class="btn btn-ghost btn-sm" style="padding:0 8px;" title="Toggle dark mode" id="themeBtn">
+    <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+  <!-- Notifications bell -->
+    <div style="position:relative;" id="notifWrap">
+    <button onclick="toggleNotifMenu()" class="btn btn-ghost btn-sm" style="padding:0 8px;position:relative;" title="Notifications (1)">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+            <span style="position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:1.5px solid var(--bg-surface);"></span>
+          </button>
+
+    <!-- Notifications dropdown -->
+    <div id="notifMenu" style="
+      display:none;
+      position:absolute;
+      top:calc(100% + 8px);
+      right:0;
+      width:320px;
+      background:var(--bg-surface);
+      border:1px solid var(--border-default);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      z-index:100;
+    ">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700;font-size:13px;">Notifications</span>
+                <span style="font-size:11px;background:var(--accent);color:#fff;border-radius:10px;padding:2px 8px;font-weight:700;">1</span>
+              </div>
+
+      <div style="max-height:380px;overflow-y:auto;">
+                        <a href="hr-employees.html" onclick="document.getElementById('notifMenu').style.display='none'" style="display:block;padding:12px 16px;border-bottom:1px solid var(--border-subtle);
+                  background:rgba(8,145,178,.06);border-left:3px solid var(--info);
+                  text-decoration:none;color:var(--text-primary);transition:background .12s;" onmouseover="this.style.filter='brightness(.96)'" onmouseout="this.style.filter='none'">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#0891B2;margin-top:5px;flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:13px;font-weight:600;line-height:1.4;">1 employee(s) on standby</div>
+              <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">Not currently deployed to any client</div>
+            </div>
+          </div>
+        </a>
+                      </div>
+    </div>
+  </div>
+
+  <!-- User avatar + dropdown -->
+  <div style="position:relative;" id="userMenuWrap">
+    <button onclick="toggleUserMenu()" class="btn btn-ghost btn-sm" style="gap:8px;padding:4px 8px;" id="userMenuBtn">
+            <div class="avatar avatar-sm" style="background:#1E3A8A;">
+        DH      </div>
+      <span style="font-size:13px;font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        Demo HR      </span>
+      <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <!-- Dropdown -->
+    <div id="userMenu" style="
+      display:none;
+      position:absolute;
+      top:calc(100% + 8px);
+      right:0;
+      width:220px;
+      background:var(--bg-surface);
+      border:1px solid var(--border-default);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      z-index:100;
+    ">
+      <!-- User info header -->
+      <div style="padding:14px 16px;border-bottom:1px solid var(--border-subtle);">
+        <div style="font-weight:600;font-size:13px;">Demo HR</div>
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">hr@example.test</div>
+        <div style="margin-top:6px;">
+          <span class="badge badge-neutral"><span class="dot"></span>Hr</span>        </div>
+      </div>
+
+      <!-- Menu items -->
+      
+              <a href="hr-dashboard.html" class="sidebar-item" style="margin:4px;border-radius:var(--radius-sm);">
+          <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Dashboard
+        </a>
+      
+      <div style="border-top:1px solid var(--border-subtle);margin:4px 0;"></div>
+
+                  <a class="sidebar-item" style="margin:4px;border-radius:var(--radius-sm);" aria-disabled="true" title="Available in the full application">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        Account Settings
+      </a>
+      
+      <a onclick="return confirm('Sign out of Ace One MIS?\nYou will need to log in again to continue.');" href="../demo.html" class="sidebar-item" style="margin:4px;border-radius:var(--radius-sm);color:var(--danger);">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Sign Out
+      </a>
+    </div>
+  </div>
+
+</header>
+
+    
+
+    <main class="page fade-in">
+      <a href="../demo.html" class="btn btn-outline btn-sm" style="margin-bottom:16px">Switch demo role</a><div class="page-head">
+  <div>
+    <h1 class="page-title">Contracts</h1>
+    <div class="page-subtitle">0 total · 0 expiring within 30 days</div>
+  </div>
+  <a class="btn btn-primary" aria-disabled="true" title="Available in the full application">
+    <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    New Contract
+  </a>
+</div>
+
+
+<div class="section">
+  <div class="section-body flush">
+    <table class="tbl">
+      <thead>
+        <tr><th>Contract No.</th><th>Type</th><th>For</th><th>Period</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+                <tr><td colspan="6" style="text-align:center;color:var(--text-tertiary);padding:40px;">No contracts found.</td></tr>
+              </tbody>
+    </table>
+      </div>
+</div>
+    </main>
+
+  </div><!-- /main-area -->
+
+</div><!-- /app-shell -->
+
+<!-- Mobile nav backdrop -->
+<div id="navBackdrop" onclick="closeMobileNav()"></div>
+
+<script src="assets/js/chart.umd.min.js"></script>
+<script src="assets/js/aceone.js"></script>
+
+
+
+</body>
+</html>
