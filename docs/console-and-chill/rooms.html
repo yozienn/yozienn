@@ -1,0 +1,1912 @@
+<!doctype html>
+<html><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console and Chill - Your Perfect Stay</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    
+    
+
+  
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#341f0e', // Text color
+                        secondary: '#6a5d51', // Button color
+                        background: '#f1f1f1', // Background color
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f0f0f0;
+            background-position: center;
+            background-repeat: repeat;
+            background-size: 4%;
+            overflow-x: hidden;
+            -webkit-transition: all 300ms linear;
+            transition: all 300ms linear;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        /* Header Styles */
+        .cd-header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header-wrapper {
+            position: relative;
+            width: calc(100% - 40px);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .header-wrapper {
+                width: calc(100% - 100px);
+                max-width: 1400px;
+            }
+        }
+
+        /* Logo Styles */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-wrap a {
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrap a:hover {
+            opacity: 0.9;
+        }
+
+        .logo-img {
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        @media screen and (min-width: 768px) {
+            .logo-img {
+                height: 60px;
+            }
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .desktop-nav ul {
+                display: flex;
+                gap: 30px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .desktop-nav li a {
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 14px;
+                color: #341f0e;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                position: relative;
+                padding: 5px 0;
+                transition: all 0.3s ease;
+            }
+
+            .desktop-nav li a:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: #341f0e;
+                transition: width 0.3s ease;
+            }
+
+            .desktop-nav li a:hover:after {
+                width: 100%;
+            }
+
+            .desktop-nav li.active a:after {
+                width: 100%;
+            }
+
+            .desktop-nav li a:hover {
+                color: #341f0e;
+            }
+
+            .desktop-nav li a:hover:after,
+            .desktop-nav li.active a:after {
+                width: 100%;
+            }
+
+            .desktop-nav li.active a {
+                color: #341f0e;
+            }
+        }
+
+        /* Desktop Auth Buttons */
+        .desktop-auth {
+            display: none;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .desktop-auth {
+                display: flex;
+                gap: 15px;
+            }
+
+            .desktop-auth a {
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 14px;
+                padding: 8px 20px;
+                border-radius: 30px;
+                transition: all 0.3s ease;
+                letter-spacing: 1px;
+            }
+
+            .desktop-login {
+                color: #341f0e;
+                border: 1px solid #341f0e;
+            }
+
+            .desktop-login:hover {
+                background-color: rgba(52, 31, 14, 0.1);
+                transform: translateY(-2px);
+            }
+
+            .desktop-register {
+                color: #fff;
+                background-color: #341f0e;
+                border: 1px solid #341f0e;
+            }
+
+            .desktop-register:hover {
+                background-color: #4a2c14;
+                transform: translateY(-2px);
+            }
+        }
+
+        /* Mobile Menu Button */
+        .nav-but-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .nav-but-wrap {
+                display: none;
+            }
+        }
+
+        .menu-icon {
+            height: 30px;
+            width: 30px;
+            position: relative;
+            cursor: pointer;
+            display: block;
+        }
+
+        .menu-icon__line {
+            height: 2px;
+            width: 30px;
+            display: block;
+            background-color: #341f0e;
+            margin-bottom: 7px;
+            cursor: pointer;
+            -webkit-transition: background-color .5s ease, -webkit-transform .2s ease;
+            transition: background-color .5s ease, -webkit-transform .2s ease;
+            transition: transform .2s ease, background-color .5s ease;
+            transition: transform .2s ease, background-color .5s ease, -webkit-transform .2s ease;
+        }
+
+        .menu-icon__line-left {
+            width: 16.5px;
+            -webkit-transition: all 200ms linear;
+            transition: all 200ms linear;
+        }
+
+        .menu-icon__line-right {
+            width: 16.5px;
+            float: right;
+            -webkit-transition: all 200ms linear;
+            -moz-transition: all 200ms linear;
+            -o-transition: all 200ms linear;
+            -ms-transition: all 200ms linear;
+            transition: all 200ms linear;
+        }
+
+        .menu-icon:hover .menu-icon__line-left,
+        .menu-icon:hover .menu-icon__line-right {
+            width: 30px;
+        }
+
+        /* Mobile Navigation */
+        .nav {
+            position: fixed;
+            z-index: 98;
+        }
+
+        .nav:before, .nav:after {
+            content: "";
+            position: fixed;
+            top: 0;
+            right: 0; /* Change from left: 0 to right: 0 */
+            width: 0;
+            height: 0;
+            background-color: rgba(52, 31, 14, 0.6);
+            z-index: -1;
+            transition: width cubic-bezier(0.77, 0, 0.175, 1) 0.6s, height cubic-bezier(0.77, 0, 0.175, 1) 0.6s;
+        }
+
+        .nav:after {
+            background-color:#f1f1f1;
+            
+            background-position: bottom center;
+            background-repeat: no-repeat;
+            background-size: 300%;
+            -webkit-transition-delay: 0s;
+            transition-delay: 0s;
+            box-shadow: 6px 7px 28px 0 rgba(16, 16, 16, 0.3);
+        }
+
+        .nav:before {
+            -webkit-transition-delay: .2s;
+            transition-delay: .2s;
+        }
+
+        .nav__content {
+            position: fixed;
+            visibility: hidden;
+            top: 90px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .nav__list {
+            position: relative;
+            padding: 0;
+            margin: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav__list-item {
+            position: relative;
+            display: block;
+            -webkit-transition-delay: 0.8s;
+            transition-delay: 0.8s;
+            opacity: 0;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            -webkit-transform: translate(30px, 0); /* Change from (0, 30px) to (30px, 0) */
+            transform: translate(30px, 0); /* Change from (0, 30px) to (30px, 0) */
+            -webkit-transition: opacity .2s ease, -webkit-transform .3s ease;
+            transition: opacity .2s ease, -webkit-transform .2s ease;
+            transition: opacity .2s ease, transform .2s ease;
+            transition: opacity .2s ease, transform .2s ease, -webkit-transform .2s ease;
+            margin-top: 7px;
+            margin-bottom: 7px;
+            width: 100%;
+        }
+
+        .nav__list-item a {
+            position: relative;
+            text-decoration: none;
+            color: #341f0e;
+            overflow: hidden;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            z-index: 2;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            display: inline-block;
+            -webkit-transition: all 200ms linear;
+            transition: all 200ms linear;
+        }
+
+        .nav__list-item a:after {
+            position: absolute;
+            content: '';
+            top: 50%;
+            right: -20px; /* Change from left: -20px to right: -20px */
+            width: 5px;
+            height: 0;
+            opacity: 0;
+            background-color: #8167a9;
+            z-index: 1;
+            -webkit-transition: all 200ms linear;
+            transition: all 200ms linear;
+        }
+
+        .nav__list-item a:hover:after {
+            height: 100%;
+            opacity: 1;
+            top: 0;
+        }
+
+        .nav__list-item a:hover {
+            color: #341f0e;
+        }
+
+        .nav__list-item.active-nav a {
+            color: #341f0e;
+        }
+
+        .nav__list-item.active-nav a:after {
+            height: 100%;
+            opacity: 1;
+            top: 0;
+        }
+
+        body.nav-active .nav__content {
+            visibility: visible;
+        }
+
+        body.nav-active .menu-icon__line {
+            background-color: #341f0e;
+            -webkit-transform: translate(0px, 0px) rotate(-45deg);
+            transform: translate(0px, 0px) rotate(-45deg);
+        }
+
+        body.nav-active .menu-icon__line-left {
+            width: 15px;
+            -webkit-transform: translate(2px, 4px) rotate(45deg);
+            transform: translate(2px, 4px) rotate(45deg);
+        }
+
+        body.nav-active .menu-icon__line-right {
+            width: 15px;
+            float: right;
+            -webkit-transform: translate(-3px, -3.5px) rotate(45deg);
+            transform: translate(-3px, -3.5px) rotate(45deg);
+        }
+
+        body.nav-active .menu-icon:hover .menu-icon__line-left,
+        body.nav-active .menu-icon:hover .menu-icon__line-right {
+            width: 15px;
+        }
+
+        body.nav-active .nav {
+            visibility: visible;
+        }
+
+        body.nav-active .nav:before, body.nav-active .nav:after {
+            width: 100%;
+            height: 100vh;
+        }
+
+        body.nav-active .nav:after {
+            -webkit-transition-delay: .1s;
+            transition-delay: .1s;
+        }
+
+        body.nav-active .nav:before {
+            -webkit-transition-delay: 0s;
+            transition-delay: 0s;
+        }
+
+        body.nav-active .nav__list-item {
+            opacity: 1;
+            -webkit-transform: translateX(0%);
+            transform: translateX(0%);
+            -webkit-transition: opacity .3s ease, color .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, color .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, transform .3s ease, color .3s ease;
+            transition: opacity .3s ease, transform .3s ease, color .3s ease, -webkit-transform .3s ease;
+        }
+
+        body.nav-active .nav__list-item:nth-child(0) {
+            -webkit-transition-delay: 0.7s;
+            transition-delay: 0.7s;
+        }
+
+        body.nav-active .nav__list-item:nth-child(1) {
+            -webkit-transition-delay: 0.8s;
+            transition-delay: 0.8s;
+        }
+
+        body.nav-active .nav__list-item:nth-child(2) {
+            -webkit-transition-delay: 0.9s;
+            transition-delay: 0.9s;
+        }
+
+        body.nav-active .nav__list-item:nth-child(3) {
+            -webkit-transition-delay: 1s;
+            transition-delay: 1s;
+        }
+
+        body.nav-active .nav__list-item:nth-child(4) {
+            -webkit-transition-delay: 1.1s;
+            transition-delay: 1.1s;
+        }
+
+        body.nav-active .nav__list-item:nth-child(5) {
+            -webkit-transition-delay: 1.2s;
+            transition-delay: 1.2s;
+        }
+
+        /* Mobile Auth buttons */
+        .auth-buttons-mobile {
+            position: relative;
+            display: block;
+            opacity: 0;
+            text-align: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            -webkit-transform: translate(30px, 0);
+            transform: translate(30px, 0);
+            -webkit-transition: opacity .2s ease, -webkit-transform .2s ease;
+            transition: opacity .2s ease, -webkit-transform .2s ease;
+            transition: opacity .2s ease, transform .2s ease;
+            transition: opacity .2s ease, transform .3s ease, color .3s ease, -webkit-transform .2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        body.nav-active .auth-buttons-mobile {
+            opacity: 1;
+            -webkit-transform: translateX(0%);
+            transform: translateX(0%);
+            -webkit-transition: opacity .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, transform .3s ease;
+            transition: opacity .3s ease, transform .3s ease, color .3s ease, -webkit-transform .3s ease;
+            -webkit-transition-delay: 1.3s;
+            transition-delay: 1.3s;
+        }
+
+        .auth-buttons-mobile a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 1px;
+            border: 2px solid #341f0e;
+        }
+
+        .login-btn {
+            color: #341f0e;
+            background-color: transparent;
+        }
+
+        .login-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .signup-btn {
+            color: #fff;
+            background-color: #341f0e;
+        }
+
+        .signup-btn:hover {
+            background-color: #4a2c14;
+            transform: translateY(-2px);
+        }
+
+        /* Social icons */
+        .social-icons {
+            position: relative;
+            display: block;
+            opacity: 0;
+            text-align: center;
+            overflow: hidden;
+            -webkit-transform: translate(30px, 0);
+            transform: translate(30px, 0);
+            -webkit-transition: opacity .2s ease, -webkit-transform .2s ease;
+            transition: opacity .2s ease, -webkit-transform .2s ease;
+            transition: opacity .2s ease, transform .2s ease;
+            transition: opacity .2s ease, transform .3s ease, color .3s ease, -webkit-transform .2s ease;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        body.nav-active .social-icons {
+            opacity: 1;
+            -webkit-transform: translateX(0%);
+            transform: translateX(0%);
+            -webkit-transition: opacity .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, -webkit-transform .3s ease;
+            transition: opacity .3s ease, transform .3s ease;
+            transition: opacity .3s ease, transform .3s ease, color .3s ease, -webkit-transform .3s ease;
+            -webkit-transition-delay: 1.4s;
+            transition-delay: 1.4s;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #4a2c14;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #341f0e;
+            transform: translateY(-3px);
+        }
+
+        /* Animation for menu items */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(40px, 0, 0); /* Change from (0, 40px, 0) to (40px, 0, 0) */
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        body.nav-active .nav__list-item {
+            animation: fadeInUp 0.5s forwards;
+            animation-delay: calc(0.2s * var(--item-index));
+        }
+
+        /* New Login Button Styles */
+        .login-button {
+            display: none; /* Hide on mobile by default */
+            align-items: center;
+            border-radius: 30px;
+            padding: 5px 5px 5px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Show login button on desktop */
+        @media screen and (min-width: 1024px) {
+            .login-button {
+                display: flex;
+            }
+        }
+
+        .login-button .user-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #6a5d51;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .login-button .user-icon:hover {
+            transform: scale(1.1);
+            background-color: #341f0e;
+        }
+
+        .login-button .user-icon svg {
+            width: 20px;
+            height: 20px;
+            color: rgb(255, 255, 255);
+        }
+        
+        /* User initials in circle */
+        .user-initials {
+            width: 40px;
+            height: 40px;
+            background-color: #6a5d51;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .user-initials:hover {
+            transform: scale(1.1);
+            background-color: #341f0e;
+        }
+
+        /* Mobile login icon */
+        .mobile-login-icon {
+            display: flex;
+            margin-right: 10px;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .mobile-login-icon {
+                display: none;
+            }
+        }
+
+        .mobile-login-icon .user-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #6a5d51;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-login-icon .user-icon svg {
+            width: 20px;
+            height: 20px;
+            color: rgb(255, 255, 255);
+        }
+        
+        .mobile-login-icon .user-initials {
+            width: 40px;
+            height: 40px;
+            background-color: #6a5d51;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Dropdown Menu */
+        .login-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 240px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+
+        .login-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .login-dropdown-section {
+            padding: 8px 0;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .login-dropdown-section:last-child {
+            border-bottom: none;
+        }
+
+        .login-dropdown-item {
+            padding: 12px 16px;
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #222222;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .login-dropdown-item:hover {
+            background-color: #f7f7f7;
+        }
+
+        /* Hide login icon in mobile menu when menu is open */
+        body.nav-active .mobile-login-icon {
+            display: none;
+        }
+    </style>
+
+
+    <header class="cd-header" style="background-color: #f1f1f1;">
+        <div class="header-wrapper">
+           
+<div class="logo-wrap">
+    <a href="index.html">
+        <span class="asset-label">Console &amp; Chill</span>
+    </a>
+</div>
+            
+            
+            <nav class="desktop-nav">
+            <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="rooms.html">ROOMS</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li>
+    </ul>
+            </nav>
+            
+            
+            <div class="login-button" id="loginButton">
+                                    
+                    <div class="user-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                                
+                
+                <div class="login-dropdown" id="loginDropdown">
+                                            
+                        <div class="login-dropdown-section">
+                            
+                            
+                        </div>
+                                    </div>
+            </div>
+            
+            
+            <div class="nav-but-wrap">
+                
+                <div class="mobile-login-icon">
+                                            
+                        <div class="user-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                                    </div>
+                
+                <div class="menu-icon">
+                    <span class="menu-icon__line menu-icon__line-left"></span>
+                    <span class="menu-icon__line"></span>
+                    <span class="menu-icon__line menu-icon__line-right"></span>
+                </div>					
+            </div>
+        </div>				
+    </header>
+
+    
+    </head><body><div class="nav">
+        <div class="nav__content">
+            <ul class="nav__list">
+            <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="rooms.html">ROOMS</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li>
+                
+                <div class="auth-buttons-mobile">
+                                            
+                        
+                        
+                                    </div>
+                
+                <div class="social-icons">
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                    </a>
+                </div>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Navigation
+            const body = document.querySelector('body');
+            const menu = document.querySelector('.menu-icon');
+            
+            menu.addEventListener('click', function() {
+                if (body.classList.contains('nav-active')) {
+                    body.classList.remove('nav-active');
+                } else {
+                    body.classList.add('nav-active');
+                }
+            });
+            
+            // Get current page filename from path
+            const currentPath = window.location.pathname;
+            const currentPage = currentPath.split('/').pop();
+            
+            // Desktop nav
+            const desktopNavItems = document.querySelectorAll('.desktop-nav li');
+            let desktopActiveSet = false;
+
+            desktopNavItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link) {
+                    const linkHref = link.getAttribute('href');
+                    const linkPage = linkHref.split('/').pop();
+                    
+                    // Check if current page matches the link's page
+                    if (currentPage === linkPage || 
+                        (linkPage === 'index.html' && (currentPage === '' || currentPage === '/'))) {
+                        item.classList.add('active');
+                        desktopActiveSet = true;
+                    } else {
+                        item.classList.remove('active');
+                    }
+                    
+                    // Add click event to set active class when clicked
+                    link.addEventListener('click', function() {
+                        desktopNavItems.forEach(navItem => {
+                            navItem.classList.remove('active');
+                        });
+                        item.classList.add('active');
+                    });
+                }
+            });
+
+            // If no active item is found, set home as active for desktop
+            if (!desktopActiveSet && desktopNavItems.length > 0) {
+                // Only set home as active if we're actually on the home page
+                if (currentPage === '' || currentPage === '/' || currentPage === 'index.html') {
+                    desktopNavItems[0].classList.add('active');
+                }
+            }
+
+            // Similar update for mobile navigation
+            const mobileNavItems = document.querySelectorAll('.nav__list-item');
+            let mobileActiveSet = false;
+
+            mobileNavItems.forEach(item => {
+                const link = item.querySelector('a');
+                if (link) {
+                    const linkHref = link.getAttribute('href');
+                    const linkPage = linkHref.split('/').pop();
+                    
+                    // Check if current page matches the link's page
+                    if (currentPage === linkPage || 
+                        (linkPage === 'index.html' && (currentPage === '' || currentPage === '/'))) {
+                        item.classList.add('active-nav');
+                        mobileActiveSet = true;
+                    } else {
+                        item.classList.remove('active-nav');
+                    }
+                    
+                    // Add click event to set active class when clicked
+                    link.addEventListener('click', function() {
+                        mobileNavItems.forEach(navItem => {
+                            navItem.classList.remove('active-nav');
+                        });
+                        item.classList.add('active-nav');
+                    });
+                }
+            });
+
+            // If no active item is found, set home as active for mobile
+            if (!mobileActiveSet && mobileNavItems.length > 0) {
+                // Only set home as active if we're actually on the home page
+                if (currentPage === '' || currentPage === '/' || currentPage === 'index.html') {
+                    mobileNavItems[0].classList.add('active-nav');
+                }
+            }
+
+            // Login Dropdown Functionality (only for desktop)
+            const loginButton = document.getElementById('loginButton');
+            const loginDropdown = document.getElementById('loginDropdown');
+
+            if (loginButton && loginDropdown) {
+                loginButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    loginDropdown.classList.toggle('active');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!loginButton.contains(e.target)) {
+                        loginDropdown.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Debug - log current page to console
+            console.log('Current path:', currentPath);
+            console.log('Current page:', currentPage);
+        });
+    </script>
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms | Console and Chill - Gaming Staycation Experience</title>
+    
+    
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#341f0e', // Text color
+                        secondary: '#6a5d51', // Button color
+                        accent: '#6a5d51',    // Accent color
+                        background: '#f1f1f1', // Background color
+                        dark: '#1f1f1f',      // Dark color for contrast
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+    
+    
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideIn {
+        from { transform: translateX(-20px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    @keyframes glow {
+        0% { box-shadow: 0 0 5px rgba(106, 93, 81, 0.3); }
+        50% { box-shadow: 0 0 20px rgba(106, 93, 81, 0.5); }
+        100% { box-shadow: 0 0 5px rgba(106, 93, 81, 0.3); }
+    }
+    
+    /* Apply animations */
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .animate-slide-in {
+        animation: slideIn 0.6s ease-out forwards;
+    }
+    
+    .animate-pulse {
+        animation: pulse 2s infinite;
+    }
+    
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-glow {
+        animation: glow 3s infinite;
+    }
+    
+    /* Stagger animations for children */
+    .stagger-animation > * {
+        opacity: 0;
+    }
+    
+    .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+    .stagger-animation > *:nth-child(6) { animation-delay: 0.6s; }
+    .stagger-animation > *:nth-child(7) { animation-delay: 0.7s; }
+    .stagger-animation > *:nth-child(8) { animation-delay: 0.8s; }
+    .stagger-animation > *:nth-child(9) { animation-delay: 0.9s; }
+    
+    /* Room card hover effects */
+    .room-card {
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .room-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .room-card .room-image {
+        transition: all 0.6s ease;
+        overflow: hidden;
+    }
+    
+    .room-card:hover .room-image img {
+        transform: scale(1.1);
+    }
+    
+    .room-card .room-details {
+        transition: all 0.3s ease;
+    }
+    
+    .room-card:hover .room-details {
+        background-color: rgba(26, 6, 68, 0.05);
+    }
+    
+    .room-card .view-btn {
+        transition: all 0.3s ease;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .room-card .view-btn:after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: -100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: all 0.6s ease;
+    }
+    
+    .room-card:hover .view-btn:after {
+        left: 100%;
+    }
+    
+    /* Filter buttons */
+    .filter-btn {
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active {
+        background-color: #6a5d51;
+        color: white;
+    }
+    
+    /* Amenity tags */
+    .amenity-tag {
+        transition: all 0.3s ease;
+    }
+    
+    .amenity-tag:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Background pattern */
+    .bg-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236a5d51' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    /* Room detail modal */
+    .modal {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .modal.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .modal-content {
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+    }
+    
+    .modal.active .modal-content {
+        transform: translateY(0);
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #6a5d51;
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    </style>
+
+
+    
+    
+    <section class="relative pt-32 pb-20 bg-pattern">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-medium tracking-wider text-secondary border border-secondary/30 mb-4 animate-fade-in">
+                    CONSOLE GAMING STAYCATION
+                </span>
+                
+                <h1 class="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight animate-fade-in" style="font-family: 'TAN Nimbus';">
+                    Our Gaming Rooms
+                </h1>
+                
+                <p class="text-lg text-gray-600 mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+                    Choose from our selection of premium console gaming rooms across multiple locations, each designed to provide the ultimate gaming and relaxation experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-2 rounded-full border-2 border-secondary text-secondary hover:bg-secondary hover:text-white transition-all duration-300" data-filter="all">
+                    All Locations
+                </button>
+                                <button class="filter-btn px-6 py-2 rounded-full border-2 border-secondary/30 text-secondary hover:bg-secondary hover:text-white transition-all duration-300" data-filter="3">
+                    Amadeo Branch                </button>
+                                <button class="filter-btn px-6 py-2 rounded-full border-2 border-secondary/30 text-secondary hover:bg-secondary hover:text-white transition-all duration-300" data-filter="1">
+                    Imus Branch                </button>
+                                <button class="filter-btn px-6 py-2 rounded-full border-2 border-secondary/30 text-secondary hover:bg-secondary hover:text-white transition-all duration-300" data-filter="2">
+                    Tagaytay Branch                </button>
+                            </div>
+        </div>
+    </section>
+
+        
+    <section class="py-16 bg-background" id="branch-3">
+        <div class="container mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4 animate-fade-in" style="font-family: 'TAN Nimbus';">
+                    Amadeo Branch Branch
+                </h2>
+                <p class="text-lg text-gray-600 animate-fade-in" style="animation-delay: 0.2s;">
+                    Our cozy Amadeo location offers a relaxed gaming atmosphere with premium spa services.                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-animation">
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="3">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Coffee and Console Suite</span>                  
+                                                
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Coffee and Console Suite</h3>
+                            <span class="text-secondary font-bold">₱1,999.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">A cozy gaming retreat featuring premium consoles and complimentary local coffee service....</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Gaming Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Coffee Service</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Cozy Setup</span>
+                                                    </div>
+                        <a href="room-7.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="3">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Console and Chill Spa Suite</span>                  
+                                                
+                                                <div class="absolute top-4 left-4">
+                            <span class="bg-secondary/90 text-white px-3 py-1 rounded-full text-xs font-medium">Popular</span>
+                        </div>
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Console and Chill Spa Suite</h3>
+                            <span class="text-secondary font-bold">₱2,899.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Our signature room featuring premium console gaming and in-room spa services for the ultimate relaxa...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Premium Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Spa Services</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Jacuzzi</span>
+                                                    </div>
+                        <a href="room-8.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </section>
+        
+    <section class="py-16 bg-background" id="branch-1">
+        <div class="container mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4 animate-fade-in" style="font-family: 'TAN Nimbus';">
+                    Imus Branch Branch
+                </h2>
+                <p class="text-lg text-gray-600 animate-fade-in" style="animation-delay: 0.2s;">
+                    Our flagship location featuring premium console gaming rooms and relaxation services.                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-animation">
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="1">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">PlayStation Lounge</span>                  
+                                                
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">PlayStation Lounge</h3>
+                            <span class="text-secondary font-bold">₱1,999.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Experience the best of Xbox with Series X console, Game Pass subscription, and premium gaming access...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Xbox Series X</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Game Pass</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">4K Gaming</span>
+                                                    </div>
+                        <a href="room-2.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="1">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">PlayStation Paradise</span>                  
+                                                
+                                                <div class="absolute top-4 left-4">
+                            <span class="bg-secondary/90 text-white px-3 py-1 rounded-full text-xs font-medium">Popular</span>
+                        </div>
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">PlayStation Paradise</h3>
+                            <span class="text-secondary font-bold">₱1,999.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Immerse yourself in the PlayStation universe with PS4 and PS5 consoles and a library of the latest g...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">4K TV</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Premium Games</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">PS4 &amp; PS5</span>
+                                                    </div>
+                        <a href="room-1.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="1">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Xbox Chill Spot</span>                  
+                                                
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Xbox Chill Spot</h3>
+                            <span class="text-secondary font-bold">₱1,799.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Unwind in style with the Xbox Series X, Game Pass access, and an ultra-smooth 4K gaming setup....</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Classic Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Retro Games</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Nostalgic Setup</span>
+                                                    </div>
+                        <a href="room-3.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </section>
+        
+    <section class="py-16 bg-white" id="branch-2">
+        <div class="container mx-auto px-4">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4 animate-fade-in" style="font-family: 'TAN Nimbus';">
+                    Tagaytay Branch Branch
+                </h2>
+                <p class="text-lg text-gray-600 animate-fade-in" style="animation-delay: 0.2s;">
+                    Our scenic Tagaytay location combines breathtaking views with premium gaming experiences.                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-animation">
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="2">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Group Gaming Retreat</span>                  
+                                                
+                                                <div class="absolute top-4 left-4">
+                            <span class="bg-secondary/90 text-white px-3 py-1 rounded-full text-xs font-medium">Popular</span>
+                        </div>
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Group Gaming Retreat</h3>
+                            <span class="text-secondary font-bold">₱3,299.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Perfect for groups with multiple gaming stations, featuring various consoles and a spacious lounge a...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">6 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Snack Bar</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Multiple Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Lounge Area</span>
+                                                    </div>
+                        <a href="room-6.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="2">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Relaxation Gaming Den</span>                  
+                                                
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Relaxation Gaming Den</h3>
+                            <span class="text-secondary font-bold">₱2,699.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">The perfect blend of gaming and relaxation with console gaming setup and in-room spa amenities....</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Massage Chair</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Gaming Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Spa Services</span>
+                                                    </div>
+                        <a href="room-5.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                                
+                <div class="room-card bg-white rounded-2xl overflow-hidden animate-fade-in" data-location="2">
+                    <div class="room-image h-64 overflow-hidden relative">
+                                                    <span class="asset-label">Scenic Gaming Suite</span>                  
+                                                
+                                            </div>
+                    <div class="room-details p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold text-primary">Scenic Gaming Suite</h3>
+                            <span class="text-secondary font-bold">₱2,499.00/night</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Luxury gaming room with panoramic views, featuring PS5 and Xbox Series X with premium surround sound...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">2 Guests</span>
+                            
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Surround Sound</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Premium Consoles</span>
+                                                        <span class="amenity-tag text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-full">Panoramic View</span>
+                                                    </div>
+                        <a href="room-4.html" class="view-btn inline-block w-full text-center px-4 py-3 bg-secondary text-white rounded-xl text-sm font-medium hover:bg-secondary/90 transition-all duration-300">
+                             View Details
+                        </a>
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </section>
+    
+    
+    <section class="py-16 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-medium tracking-wider text-secondary border border-secondary/30 mb-4 animate-fade-in">
+                    QUESTIONS &amp; ANSWERS
+                </span>
+                
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4 animate-fade-in" style="font-family: 'TAN Nimbus';">
+                    Frequently Asked Questions
+                </h2>
+                
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto animate-fade-in" style="animation-delay: 0.2s;">
+                    Find answers to common questions about our gaming rooms and booking process.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>What's included in the room price?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Each room includes access to all gaming consoles listed in the room description, high-speed internet, complimentary snacks and beverages, and 24/7 technical support. Additional services like spa treatments and game rentals are available for an extra charge.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>Can I bring my own games?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Yes, you're welcome to bring your own games. We have a wide selection of popular titles, but if you have specific games you'd like to play, feel free to bring them along. Just make sure they're compatible with the consoles in your chosen room.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>What spa services are available?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                We offer a variety of relaxation services including gamer's massage therapy, aromatherapy, eye relaxation treatments, reflexology, and hydration therapy. You can book these services individually or as part of a package when you reserve your room.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>What's your cancellation policy?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                We offer free cancellation up to 48 hours before your scheduled check-in. Cancellations made within 48 hours of check-in will be charged 50% of the booking fee. No-shows will be charged the full amount.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>Which branch should I choose?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Each branch offers a unique experience: Imus is our flagship with the most room options, Tagaytay offers scenic views with premium rooms, and Amadeo specializes in relaxation services. Choose based on your location preference and desired experience.
+                            </p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>Do you offer group bookings or party packages?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Yes! We offer special packages for groups and events. Our party packages include multiple room bookings, catering options, and customized gaming tournaments. Contact our events team for more details and special group rates.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                        <button class="faq-toggle w-full px-6 py-4 text-left font-medium text-primary flex justify-between items-center">
+                            <span>What's your check-in and check-out time?</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary transform transition-transform duration-300" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Standard check-in time is 2:00 PM and check-out is 12:00 PM. Early check-in and late check-out can be arranged based on availability for an additional fee. Please contact us in advance to request these services.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="bg-white border-t border-gray-200 pt-16 pb-8">
+    <div class="container mx-auto px-4">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            
+            <div class="space-y-6">
+                <div class="flex items-center space-x-3">
+                   
+                    <span class="text-xl font-bold text-primary">Console &amp; Chill</span>
+                </div>
+                
+                <p class="text-gray-600">
+                    Your ultimate gaming staycation experience where comfort meets play. Immerse yourself in the latest gaming technology while enjoying premium accommodations.
+                </p>
+                
+                
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com/consoleandchill" class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                        </svg>
+                    </a>
+                  
+                </div>
+            </div>
+            
+            
+            <div>
+                <h3 class="text-lg font-semibold text-primary mb-6">Quick Links</h3>
+                <ul class="space-y-3">
+                    <li>
+                        <a href="index.html" class="text-gray-600 hover:text-secondary transition-colors duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="about.html" class="text-gray-600 hover:text-secondary transition-colors duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            About Us
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rooms.html" class="text-gray-600 hover:text-secondary transition-colors duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            Our Rooms
+                        </a>
+                    </li>
+                    <li>
+                        <a href="services.html" class="text-gray-600 hover:text-secondary transition-colors duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            Services
+                        </a>
+                    </li>
+                    <li>
+                        
+                    </li>
+                </ul>
+            </div>
+            
+            
+            <div>
+                <h3 class="text-lg font-semibold text-primary mb-6">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <div class="mt-1 bg-secondary/10 rounded-full p-1.5 flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-600">123 Gaming Street, Manila, Philippines</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="mt-1 bg-secondary/10 rounded-full p-1.5 flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-600">+63 (555) 123-4567</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="mt-1 bg-secondary/10 rounded-full p-1.5 flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-secondary" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-600">contact@example.com</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            
+        </div>
+        
+        
+        <div class="pt-8 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm mb-4 md:mb-0">
+                    © 2026 Console and Chill. All rights reserved.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 text-sm">
+                    <a href="#" class="text-gray-600 hover:text-secondary transition-colors duration-300">Privacy Policy</a>
+                    <a href="#" class="text-gray-600 hover:text-secondary transition-colors duration-300">Terms of Service</a>
+                    <a href="#" class="text-gray-600 hover:text-secondary transition-colors duration-300">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white shadow-md transform translate-y-20 opacity-0 transition-all duration-300 hover:bg-secondary/90 hover:scale-110 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Back to top button functionality
+    const backToTopButton = document.getElementById('back-to-top');
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            backToTopButton.classList.remove('translate-y-20', 'opacity-0');
+            backToTopButton.classList.add('translate-y-0', 'opacity-100');
+        } else {
+            backToTopButton.classList.add('translate-y-20', 'opacity-0');
+            backToTopButton.classList.remove('translate-y-0', 'opacity-100');
+        }
+    });
+    
+    // Scroll to top when clicked
+    backToTopButton.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Newsletter form validation
+    const newsletterForm = document.querySelector('footer form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            const emailInput = this.querySelector('input[type="email"]');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailPattern.test(emailInput.value)) {
+                e.preventDefault();
+                emailInput.classList.add('ring-2', 'ring-red-500');
+                
+                // Create error message if it doesn't exist
+                if (!document.querySelector('.email-error')) {
+                    const errorMsg = document.createElement('p');
+                    errorMsg.classList.add('email-error', 'text-red-500', 'text-sm', 'mt-1');
+                    errorMsg.textContent = 'Please enter a valid email address';
+                    emailInput.parentNode.appendChild(errorMsg);
+                }
+            } else {
+                // Remove error styling if previously applied
+                emailInput.classList.remove('ring-2', 'ring-red-500');
+                const errorMsg = document.querySelector('.email-error');
+                if (errorMsg) {
+                    errorMsg.remove();
+                }
+            }
+        });
+    }
+});
+</script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const roomCards = document.querySelectorAll('.room-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-secondary', 'text-white');
+                        btn.classList.add('border-secondary/30');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active', 'bg-secondary', 'text-white');
+                    this.classList.remove('border-secondary/30');
+                    
+                    // Get the filter location from data attribute
+                    const filterLocation = this.getAttribute('data-filter');
+                    
+                    // Show/hide room cards based on filter
+                    roomCards.forEach(card => {
+                        const cardLocation = card.getAttribute('data-location');
+                    
+                        if (filterLocation === 'all') {
+                            card.closest('.room-card').style.display = 'block';
+                            card.classList.add('animate-fade-in');
+                        } else {
+                            if (cardLocation === filterLocation) {
+                                card.closest('.room-card').style.display = 'block';
+                                card.classList.add('animate-fade-in');
+                            } else {
+                                card.closest('.room-card').style.display = 'none';
+                                card.classList.remove('animate-fade-in');
+                            }
+                        }
+                    });
+                    
+                    // Show/hide branch sections based on filter
+                    const branchSections = document.querySelectorAll('section[id^="branch-"]');
+                    branchSections.forEach(section => {
+                        const sectionId = section.id;
+                        const branchId = sectionId.split('-')[1];
+                        
+                        if (filterLocation === 'all') {
+                            section.style.display = 'block';
+                        } else {
+                            if (branchId === filterLocation) {
+                                section.style.display = 'block';
+                            } else {
+                                section.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Rest of the JavaScript remains the same
+            // FAQ toggles
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const arrow = this.querySelector('svg');
+                    
+                    // Toggle content visibility
+                    if (content.classList.contains('hidden')) {
+                        content.classList.remove('hidden');
+                        arrow.classList.add('rotate-180');
+                    } else {
+                        content.classList.add('hidden');
+                        arrow.classList.remove('rotate-180');
+                    }
+                });
+            });
+            
+            // Animate elements when they come into view
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.stagger-animation > *');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    
+                    if (elementTop < window.innerHeight && elementBottom > 0) {
+                        element.classList.add('animate-fade-in');
+                    }
+                });
+            };
+            
+            // Run once on load
+            animateOnScroll();
+            
+            // Run on scroll
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+
+
+<style>.asset-label{display:grid;place-items:center;height:100%;background:#ede8df;color:#493e35;font:600 1rem Georgia,serif;text-align:center}.logo-container .asset-label{background:transparent} [data-aos]{opacity:1!important;transform:none!important}</style><aside style="position:fixed;bottom:8px;left:8px;z-index:9999;background:#fff;color:#333;padding:6px 10px;border:1px solid #bbb;border-radius:4px;font:13px system-ui"><a href="../index.html#work">← Portfolio</a> · Sample availability</aside></body></html>
